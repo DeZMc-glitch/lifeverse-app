@@ -1,4 +1,4 @@
-const CACHE_NAME = "lifeverse-pwa-a645c01c7cbd";
+const CACHE_NAME = "lifeverse-pwa-237f46b635d1";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -7,8 +7,8 @@ const PRECACHE_ASSETS = [
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
   "./assets/NotoSansThai-EUZ36UUT.ttf",
-  "./assets/app-HJGLGHSO.js",
-  "./assets/styles-PHZDTBTS.css"
+  "./assets/app-5JNN2524.js",
+  "./assets/styles-ZX47PCWH.css"
 ];
 
 self.addEventListener("install", (event) => {
