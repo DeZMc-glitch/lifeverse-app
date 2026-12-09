@@ -1,4 +1,4 @@
-const CACHE_NAME = "lifeverse-pwa-3ffbcbd51df1";
+const CACHE_NAME = "lifeverse-pwa-745599e1be8e";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -7,7 +7,7 @@ const PRECACHE_ASSETS = [
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
   "./assets/NotoSansThai-EUZ36UUT.ttf",
-  "./assets/app-XYMWI4EN.js",
+  "./assets/app-REWBUQVV.js",
   "./assets/styles-EIVCLS5W.css"
 ];
 
