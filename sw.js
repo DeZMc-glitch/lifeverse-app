@@ -1,4 +1,4 @@
-const CACHE_NAME = "lifeverse-pwa-2ffa19bd0c55";
+const CACHE_NAME = "lifeverse-pwa-fd9ab0551ecb";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +9,7 @@ const PRECACHE_ASSETS = [
   "./icons/apple-touch-icon.png",
   "./assets/NotoSansThai-EUZ36UUT.ttf",
   "./assets/advisory-BPWT6ZH5.css",
-  "./assets/app-XRVTQ7HP.js",
+  "./assets/app-PZEVPFPF.js",
   "./assets/styles-IPP66KQX.css"
 ];
 
@@ -36,6 +36,28 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith("/sw.js")) return;
 
+  // Network-First for HTML navigations so iPhone/iPad & Desktop always load the latest version when online,
+  // while falling back instantly to the precached shell when offline.
+  if (request.mode === "navigate") {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        try {
+          const fresh = await fetch(request, { cache: "no-cache" });
+          if (fresh && fresh.ok && fresh.type === "basic") {
+            cache.put(new URL("./index.html", self.location.href), fresh.clone()).catch(() => {});
+          }
+          return fresh;
+        } catch {
+          const fallback = (await cache.match(request))
+            || (await cache.match(new URL("./index.html", self.location.href)))
+            || (await cache.match(new URL("./", self.location.href)));
+          return fallback || Response.error();
+        }
+      })
+    );
+    return;
+  }
+
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(request);
@@ -48,11 +70,6 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       } catch {
-        if (request.mode === "navigate") {
-          const fallback = (await cache.match(new URL("./index.html", self.location.href)))
-            || (await cache.match(new URL("./", self.location.href)));
-          if (fallback) return fallback;
-        }
         return Response.error();
       }
     })
